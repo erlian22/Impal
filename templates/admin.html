@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - TelU Review</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://telkomuniversity.ac.id/wp-content/uploads/2024/05/cropped-Telkom-University-Favicon-1-32x32.png">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="admin-layout" id="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+            <div class="admin-sidebar-brand">
+                <i class="fas fa-university"></i>
+                TelU Review
+            </div>
+            <ul class="admin-nav">
+                <li>
+                    <a href="#" class="active">
+                        <i class="fas fa-chart-pie"></i>
+                        Dashboard
+                    </a>
+                </li>
+                <li>
+                    <a href="#reviews-section" onclick="scrollToSection('reviews-section')">
+                        <i class="fas fa-comments"></i>
+                        Semua Review
+                    </a>
+                </li>
+                <li>
+                    <a href="#negative-section" onclick="scrollToSection('negative-section')">
+                        <i class="fas fa-exclamation-triangle"></i>
+                        Review Negatif
+                    </a>
+                </li>
+                <li>
+                    <a href="#" onclick="exportReviews()">
+                        <i class="fas fa-download"></i>
+                        Export Data
+                    </a>
+                </li>
+            </ul>
+            <div style="position: absolute; bottom: 1.5rem; left: 1.5rem; right: 1.5rem;">
+                <a href="/" style="color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 0.5rem;">
+                    <i class="fas fa-arrow-left"></i>
+                    Kembali ke Website
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-content">
+            <div class="admin-header">
+                <h1 class="admin-title">Dashboard Analytics</h1>
+                <div style="display: flex; gap: 1rem; align-items: center;">
+                    <span style="color: #6c757d;">
+                        <i class="fas fa-sync-alt"></i> Auto-refresh: 30s
+                    </span>
+                    <button onclick="loadAdminStats()" class="btn btn-danger" style="padding: 0.5rem 1rem;">
+                        <i class="fas fa-refresh"></i> Refresh
+                    </button>
+                </div>
+            </div>
+
+            <div id="alert-container"></div>
+
+            <!-- Stats Cards -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon primary">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="total-reviews">0</h3>
+                        <p>Total Review</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon warning">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="avg-rating">0.0</h3>
+                        <p>Rating Rata-rata</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon success">
+                        <i class="fas fa-smile"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="positive-count">0</h3>
+                        <p>Review Positif</p>
+                    </div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon" style="background: linear-gradient(135deg, #dc3545, #ff6b7a);">
+                        <i class="fas fa-frown"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3 id="negative-count">0</h3>
+                        <p>Review Negatif</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Row -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
+                <!-- Sentiment Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Distribusi Sentimen</h3>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="sentiment-chart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Rating Chart -->
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <h3 class="chart-title">Distribusi Rating</h3>
+                    </div>
+                    <div style="height: 250px;">
+                        <canvas id="rating-chart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Category Chart -->
+            <div class="chart-container" style="margin-bottom: 2rem;">
+                <div class="chart-header">
+                    <h3 class="chart-title">Review per Kategori</h3>
+                </div>
+                <div style="height: 300px;">
+                    <canvas id="category-chart"></canvas>
+                </div>
+            </div>
+
+            <!-- Reviews Section -->
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 1.5rem;">
+                <!-- Recent Reviews -->
+                <div class="card" id="reviews-section">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-clock" style="color: #E31937;"></i>
+                            Review Terbaru
+                        </h3>
+                    </div>
+                    <div id="recent-reviews">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Negative Reviews (Priority) -->
+                <div class="card" id="negative-section">
+                    <div class="card-header">
+                        <h3 class="card-title">
+                            <i class="fas fa-exclamation-triangle" style="color: #dc3545;"></i>
+                            Review Negatif (Prioritas)
+                        </h3>
+                    </div>
+                    <div id="negative-reviews">
+                        <div class="loading">
+                            <div class="spinner"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- AI Insights Section -->
+            <div class="card" style="margin-top: 1.5rem;">
+                <div class="card-header">
+                    <h3 class="card-title">
+                        <i class="fas fa-robot" style="color: #17a2b8;"></i>
+                        AI Insights
+                    </h3>
+                </div>
+                <div style="padding: 1rem; background: #f8f9fa; border-radius: 8px;">
+                    <p style="color: #6c757d; margin-bottom: 1rem;">
+                        <i class="fas fa-info-circle"></i>
+                        Setiap review dianalisis secara otomatis oleh AI untuk menentukan sentimen, mengekstrak topik utama, dan memberikan ringkasan.
+                    </p>
+                    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+                        <div style="flex: 1; min-width: 200px; padding: 1rem; background: white; border-radius: 8px; border-left: 4px solid #28a745;">
+                            <h4 style="font-size: 0.875rem; color: #6c757d; margin-bottom: 0.5rem;">Positif</h4>
+                            <p style="margin: 0; font-size: 0.875rem;">Review dengan sentimen positif menunjukkan kepuasan mahasiswa</p>
+                        </div>
+                        <div style="flex: 1; min-width: 200px; padding: 1rem; background: white; border-radius: 8px; border-left: 4px solid #ffc107;">
+                            <h4 style="font-size: 0.875rem; color: #6c757d; margin-bottom: 0.5rem;">Netral</h4>
+                            <p style="margin: 0; font-size: 0.875rem;">Review informatif tanpa sentimen kuat</p>
+                        </div>
+                        <div style="flex: 1; min-width: 200px; padding: 1rem; background: white; border-radius: 8px; border-left: 4px solid #dc3545;">
+                            <h4 style="font-size: 0.875rem; color: #6c757d; margin-bottom: 0.5rem;">Negatif</h4>
+                            <p style="margin: 0; font-size: 0.875rem;">Review yang memerlukan perhatian dan tindak lanjut</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+    <script>
+        function scrollToSection(id) {
+            document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>

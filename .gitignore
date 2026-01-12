@@ -1,0 +1,54 @@
+# Documentation folder (not needed for app)
+week13/
+SKPL,DPPL,DUPL,UM/
+SKPL,DPPL,DUPL,UM.zip
+*.pdf
+*.csv
+*.zip
+
+# Claude
+.claude/
+
+# Temp
+nul
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# Database
+*.db
+*.sqlite3
+
+# Environment
+.env
+.env.local
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Uploads (user generated)
+uploads/*
+!uploads/.gitkeep
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Test
+.pytest_cache/
+.coverage
+htmlcov/

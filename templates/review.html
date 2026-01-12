@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beri Review - TelU Review</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://telkomuniversity.ac.id/wp-content/uploads/2024/05/cropped-Telkom-University-Favicon-1-32x32.png">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar scrolled">
+        <a href="/" class="navbar-brand">
+            <i class="fas fa-university"></i>
+            TelU Review
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/">Beranda</a></li>
+            <li><a href="/review" style="color: #E31937;">Beri Review</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+        <div id="auth-buttons">
+            <a href="/login" class="btn btn-danger" style="padding: 0.5rem 1.25rem;">Login</a>
+        </div>
+        <div id="user-menu" class="hidden">
+            <span class="user-name" style="color: #212529; margin-right: 1rem;"></span>
+            <button onclick="logout()" class="btn btn-danger" style="padding: 0.5rem 1.25rem;">Logout</button>
+        </div>
+    </nav>
+
+    <div class="review-page">
+        <div class="review-form-card">
+            <div class="review-form-header">
+                <h1><i class="fas fa-pen"></i> Berikan Review</h1>
+                <p>Bantu Telkom University menjadi lebih baik</p>
+            </div>
+
+            <div class="review-form-body">
+                <div id="alert-container"></div>
+
+                <form id="review-form">
+                    <!-- Nama -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Nama <span class="required">*</span>
+                        </label>
+                        <input type="text" name="nama" class="form-control" placeholder="Masukkan nama kamu" required>
+                    </div>
+
+                    <!-- Rating -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Rating <span class="required">*</span>
+                        </label>
+                        <div class="star-rating">
+                            <input type="radio" name="rating" value="5" id="star5" required>
+                            <label for="star5" title="5 stars"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="4" id="star4">
+                            <label for="star4" title="4 stars"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="3" id="star3">
+                            <label for="star3" title="3 stars"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="2" id="star2">
+                            <label for="star2" title="2 stars"><i class="fas fa-star"></i></label>
+                            <input type="radio" name="rating" value="1" id="star1">
+                            <label for="star1" title="1 star"><i class="fas fa-star"></i></label>
+                        </div>
+                    </div>
+
+                    <!-- Category -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Kategori <span class="required">*</span>
+                        </label>
+                        <div id="category-container" class="category-grid">
+                            <div class="loading">
+                                <div class="spinner"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Kritik -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Kritik / Review <span class="required">*</span>
+                        </label>
+                        <textarea name="kritik" class="form-control" placeholder="Tuliskan kritik atau review kamu tentang Telkom University..." required></textarea>
+                    </div>
+
+                    <!-- Saran (Optional) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Saran (Opsional)
+                        </label>
+                        <textarea name="saran" class="form-control" placeholder="Berikan saran untuk perbaikan..." style="min-height: 80px;"></textarea>
+                    </div>
+
+                    <!-- Image Upload (Optional) -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Upload Gambar (Opsional)
+                        </label>
+                        <label class="file-upload">
+                            <input type="file" name="image" id="image-upload" accept="image/*">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <p>Klik atau drag gambar ke sini</p>
+                            <small style="color: #6c757d;">Max 5MB (JPG, PNG, GIF)</small>
+                        </label>
+                        <div id="image-preview" style="margin-top: 1rem;"></div>
+                    </div>
+
+                    <!-- Anonymous Toggle -->
+                    <div class="form-group">
+                        <label class="toggle-switch">
+                            <input type="checkbox" name="is_anonymous">
+                            <span class="slider"></span>
+                            <span>Kirim sebagai Anonim</span>
+                        </label>
+                        <small style="color: #6c757d; display: block; margin-top: 0.5rem;">
+                            Nama kamu tidak akan ditampilkan jika memilih anonim
+                        </small>
+                    </div>
+
+                    <!-- Submit -->
+                    <button type="submit" class="btn btn-danger" style="width: 100%; justify-content: center; margin-top: 1rem;">
+                        <i class="fas fa-paper-plane"></i>
+                        Kirim Review
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>

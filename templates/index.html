@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TelU Review - Suara Mahasiswa untuk Kampus Lebih Baik</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="icon" href="https://telkomuniversity.ac.id/wp-content/uploads/2024/05/cropped-Telkom-University-Favicon-1-32x32.png">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="/" class="navbar-brand">
+            <i class="fas fa-university"></i>
+            TelU Review
+        </a>
+        <ul class="navbar-nav">
+            <li><a href="/">Beranda</a></li>
+            <li><a href="/review">Beri Review</a></li>
+            <li><a href="/admin">Admin</a></li>
+        </ul>
+        <div id="auth-buttons">
+            <a href="/login" class="btn btn-outline" style="padding: 0.5rem 1.25rem;">Login</a>
+        </div>
+        <div id="user-menu" class="hidden">
+            <span class="user-name" style="color: white; margin-right: 1rem;"></span>
+            <button onclick="logout()" class="btn btn-outline" style="padding: 0.5rem 1.25rem;">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <h1>Suarakan Pendapatmu!</h1>
+            <p>Platform review untuk mahasiswa Telkom University. Berikan kritik dan saran agar kampus kita menjadi lebih baik.</p>
+            <div class="hero-buttons">
+                <a href="/review" class="btn btn-primary">
+                    <i class="fas fa-pen"></i>
+                    Beri Review
+                </a>
+                <a href="/login" class="btn btn-outline">
+                    <i class="fas fa-user"></i>
+                    Login Mahasiswa
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section style="padding: 5rem 1.5rem; background: white;">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 3rem; color: #212529;">
+                Mengapa Review Penting?
+            </h2>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+                <div class="card" style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #E31937, #FF4D6A); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-comments" style="font-size: 1.75rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.75rem;">Suara Didengar</h3>
+                    <p style="color: #6c757d;">Setiap review akan dianalisis dan diteruskan ke pihak kampus untuk ditindaklanjuti.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #1E3A5F, #2C5282); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-robot" style="font-size: 1.75rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.75rem;">AI Analysis</h3>
+                    <p style="color: #6c757d;">Teknologi AI membantu mengkategorikan dan memprioritaskan feedback secara otomatis.</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div style="width: 70px; height: 70px; background: linear-gradient(135deg, #28a745, #34ce57); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem;">
+                        <i class="fas fa-shield-alt" style="font-size: 1.75rem; color: white;"></i>
+                    </div>
+                    <h3 style="margin-bottom: 0.75rem;">Aman & Anonim</h3>
+                    <p style="color: #6c757d;">Pilihan untuk memberikan review secara anonim jika kamu lebih nyaman.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section style="padding: 5rem 1.5rem; background: #f8f9fa;">
+        <div class="container">
+            <h2 style="text-align: center; font-size: 2rem; margin-bottom: 1rem; color: #212529;">
+                Kategori Review
+            </h2>
+            <p style="text-align: center; color: #6c757d; margin-bottom: 3rem;">
+                Pilih kategori yang sesuai dengan feedback kamu
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-building" style="font-size: 2rem; color: #E31937; margin-bottom: 0.75rem;"></i>
+                    <h4>Fasilitas</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-chalkboard-teacher" style="font-size: 2rem; color: #E31937; margin-bottom: 0.75rem;"></i>
+                    <h4>Dosen</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-shield-alt" style="font-size: 2rem; color: #E31937; margin-bottom: 0.75rem;"></i>
+                    <h4>Keamanan</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-car" style="font-size: 2rem; color: #E31937; margin-bottom: 0.75rem;"></i>
+                    <h4>Parkir</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-utensils" style="font-size: 2rem; color: #E31937; margin-bottom: 0.75rem;"></i>
+                    <h4>Kantin</h4>
+                </div>
+                <div class="card" style="text-align: center; padding: 1.5rem;">
+                    <i class="fas fa-wifi" style="font-size: 2rem; color: #E31937; margin-bottom: 0.75rem;"></i>
+                    <h4>WiFi</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="padding: 5rem 1.5rem; background: linear-gradient(135deg, #E31937, #1E3A5F); color: white; text-align: center;">
+        <div class="container">
+            <h2 style="font-size: 2rem; margin-bottom: 1rem;">Siap Memberikan Feedback?</h2>
+            <p style="margin-bottom: 2rem; opacity: 0.9;">Bantu Telkom University menjadi kampus yang lebih baik dengan review kamu.</p>
+            <a href="/review" class="btn btn-primary" style="font-size: 1.125rem;">
+                <i class="fas fa-pen"></i>
+                Mulai Review Sekarang
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer style="padding: 2rem 1.5rem; background: #212529; color: #adb5bd; text-align: center;">
+        <p>&copy; 2024 TelU Review Dashboard. Made with <i class="fas fa-heart" style="color: #E31937;"></i> for Telkom University</p>
+    </footer>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
